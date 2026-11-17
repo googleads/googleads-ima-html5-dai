@@ -236,7 +236,7 @@ input[type="radio"] {
   display: none;
 }
 
-#content,
+.content,
 #ad-ui {
   position: absolute;
   top: 0;
