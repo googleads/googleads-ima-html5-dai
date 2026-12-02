@@ -348,7 +348,7 @@ function loadUrl(url) {
   console.log('Loading:' + url);
   hls.on(Hls.Events.MANIFEST_PARSED, () => {
     console.log('Video Play');
-    let startTime = 0;
+    let startTime = -1;
     if (bookmarkTime) {
       startTime = streamManager.streamTimeForContentTime(bookmarkTime);
       // Seeking on load will trigger the onSeekEnd event, so treat this seek as
@@ -356,6 +356,7 @@ function loadUrl(url) {
       // back to the ad before the bookmark.
       isSnapback = true;
     }
+    // Passing -1 starts VOD streams at 0 and live streams at the live edge.
     hls.startLoad(startTime);
     videoElement.addEventListener('loadedmetadata', () => {
       videoElement.play();
